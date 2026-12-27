@@ -1,0 +1,19 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+target/
+*.log
+*.class
+*.jar
+.idea/
+.vscode/
+*.iml
+
+# Local backups and temporary files
+*.backup
+*.save
+*.bak
+.DS_Store
