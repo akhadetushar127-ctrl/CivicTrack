@@ -44,6 +44,20 @@ public class GlobalExceptionHandler {
                 .body(error);
     }
 
+    // Handle business conflicts such as duplicate email registration
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> handleIllegalArgument(
+            IllegalArgumentException ex) {
+
+        Map<String, String> error = new HashMap<>();
+        error.put("error", "Conflict");
+        error.put("message", ex.getMessage());
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(error);
+    }
+
     // Handle issue not found
     @ExceptionHandler(IssueNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleIssueNotFound(
